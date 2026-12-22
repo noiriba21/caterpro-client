@@ -18,7 +18,7 @@ export default function AuthShell({ title, subtitle, children }) {
           </p>
         </div>
         <p className="text-sm text-neutral-content/60">
-          © {new Date().getFullYear()} CaterPro
+                   © 2026 CaterPro
         </p>
       </div>
 
