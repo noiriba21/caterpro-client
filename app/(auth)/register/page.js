@@ -67,14 +67,14 @@ export default function RegisterPage() {
       );
     }
     toast.success("Account created successfully!");
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   };
 
   const handleGoogle = async () => {
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: "/dashboard",
     });
     if (error) toast.error(error.message || "Google sign up failed");
   };

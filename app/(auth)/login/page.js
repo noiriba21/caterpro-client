@@ -32,14 +32,14 @@ export default function LoginPage() {
       return toast.error(error.message || "Invalid email or password");
     }
     toast.success("Welcome back!");
-    router.push("/");
+    router.push("/dashboard");
     router.refresh();
   };
 
   const handleGoogle = async () => {
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/",
+      callbackURL: "/dashboard",
     });
     if (error) toast.error(error.message || "Google login failed");
   };
