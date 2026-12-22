@@ -4,6 +4,7 @@ export default function ConfirmDialog({
   text,
   confirmLabel = "Confirm",
   cancelLabel = "Go back",
+  confirmClass = "btn-error",
   loading = false,
   onConfirm,
   onCancel,
@@ -19,7 +20,7 @@ export default function ConfirmDialog({
           <button className="btn btn-ghost" onClick={onCancel} disabled={loading}>
             {cancelLabel}
           </button>
-          <button className="btn btn-error" onClick={onConfirm} disabled={loading}>
+          <button className={`btn ${confirmClass}`} onClick={onConfirm} disabled={loading}>
             {loading ? (
               <span className="loading loading-spinner loading-sm" />
             ) : (
