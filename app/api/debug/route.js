@@ -1,23 +1,36 @@
 export const dynamic = "force-dynamic";
 
+const short = (e) => String(e?.message || e).slice(0, 300);
+
 export async function GET() {
-  const env = {
-    MONGODB_URI: !!process.env.MONGODB_URI,
-    DB_NAME: process.env.DB_NAME || null,
-    BETTER_AUTH_SECRET: !!process.env.BETTER_AUTH_SECRET,
-    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL || null,
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || null,
-  };
+  const out = {};
 
   try {
-    const { client } = await import("@/lib/mongodb");
-    await client.connect();
-    await client.db(process.env.DB_NAME).command({ ping: 1 });
-    return Response.json({ env, db: "connected" });
-  } catch (err) {
-    return Response.json(
-      { env, db: "failed", error: String(err.message).slice(0, 200) },
-      { status: 500 }
-    );
+    const { auth } = await import("@/lib/auth");
+    out.authLoaded = true;
+
+    try {
+      const jwks = await auth.api.getJwks();
+      out.jwks = `ok (${jwks.keys?.length ?? 0} keys)`;
+    } catch (e) {
+      out.jwks = "failed: " + short(e);
+    }
+
+    try {
+      await auth.api.signUpEmail({
+        body: {
+          name: "Debug User",
+          email: `debug${Date.now()}@example.com`,
+          password: "Debug1234",
+        },
+      });
+      out.signUp = "ok";
+    } catch (e) {
+      out.signUp = "failed: " + short(e);
+    }
+  } catch (e) {
+    out.authLoaded = "failed: " + short(e);
   }
+
+  return Response.json(out);
 }
