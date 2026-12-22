@@ -60,8 +60,11 @@ export default function RegisterPage() {
     });
     setLoading(false);
 
-    if (error) {
-      return toast.error(error.message || "Registration failed");
+     if (error) {
+      console.error("signUp error:", error);
+      return toast.error(
+        `${error.status ?? ""} ${error.message || error.statusText || "Registration failed"}`
+      );
     }
     toast.success("Account created successfully!");
     router.push("/");
