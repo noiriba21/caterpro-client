@@ -9,6 +9,7 @@ import { authClient } from "@/lib/auth-client";
 import { navByRole, roleLabel } from "@/lib/dashboard-nav";
 import Logo from "@/components/Logo";
 import Avatar from "@/components/Avatar";
+import BookingNotifier from "@/components/BookingNotifier";
 
 export default function DashboardLayout({ children }) {
   const pathname = usePathname();
@@ -109,6 +110,7 @@ export default function DashboardLayout({ children }) {
       )}
 
       <div className="lg:pl-64">
+                {role === "customer" && <BookingNotifier userId={user.id} />}
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-base-300 bg-base-100/90 px-4 backdrop-blur sm:px-6">
           <div className="flex items-center gap-3">
             <button
