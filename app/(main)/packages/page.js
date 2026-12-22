@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import PackagesExplorer from "@/components/PackagesExplorer";
 import PackageSkeleton from "@/components/PackageSkeleton";
 
+
 export const metadata = { title: "Catering Services | CaterPro" };
 
 export default function PackagesPage() {

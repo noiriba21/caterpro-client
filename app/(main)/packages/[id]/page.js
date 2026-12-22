@@ -15,6 +15,7 @@ import {
 import { getJson } from "@/lib/public-api";
 import { formatBDT } from "@/lib/format";
 import EmptyState from "@/components/EmptyState";
+import BookingForm from "@/components/BookingForm";
 
 const ORDER = ["Appetizer", "Main Course", "Dessert", "Beverage"];
 
@@ -192,7 +193,7 @@ export default function PackageDetailsPage() {
 
         {/* Right: price + business */}
         <aside>
-          <div className="space-y-5 lg:sticky lg:top-24">
+          <div className="space-y-5">
             <div className="rounded-box border border-base-300 bg-base-100 p-6">
               <p className="text-sm text-base-content/60">Price per person</p>
               <p className="mt-1 text-4xl font-bold text-primary">
@@ -212,9 +213,7 @@ export default function PackageDetailsPage() {
                   Pay only after the event is completed
                 </li>
               </ul>
-              <a href="#book" className="btn btn-primary btn-lg mt-6 w-full">
-                Book This Package
-              </a>
+                           <BookingForm pkg={pkg} />
             </div>
 
             <div className="rounded-box border border-base-300 bg-base-100 p-6">
