@@ -3,6 +3,7 @@
 import Link from "next/link";
 import RoleGuard from "@/components/RoleGuard";
 import { authClient } from "@/lib/auth-client";
+import ServerCheck from "@/components/ServerCheck";
 
 export default function AdminDashboard() {
   const { data: session } = authClient.useSession();
@@ -12,6 +13,7 @@ export default function AdminDashboard() {
         <h1 className="font-display text-3xl font-semibold">Admin Dashboard</h1>
         <p className="mt-2">Welcome, {session?.user?.name}</p>
         <Link href="/" className="btn btn-outline mt-6">Back to Home</Link>
+        <ServerCheck />
       </div>
     </RoleGuard>
   );
