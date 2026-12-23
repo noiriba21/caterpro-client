@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CaterPro – Catering Service Management Platform
 
-## Getting Started
+CaterPro connects customers with professional catering businesses. Customers explore fixed-price packages, request bookings for their events and pay **after the service is completed**. Catering managers run their packages, requests and events from a dashboard, and admins oversee the whole platform.
 
-First, run the development server:
+**Live site:** https://caterpro-client-ten.vercel.app
+**Server repository:** https://github.com/noiriba21/caterpro-server
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Key features
+
+- Three roles with separate dashboards: **Admin**, **Catering Manager**, **Customer** (role-based access on both frontend and backend)
+- BetterAuth with MongoDB adapter, email/password and Google sign-in; JWT verified on the Express server
+- Package browsing with **backend** search, category and price filters, sorting and pagination
+- Booking flow with server-calculated totals (price per person x guests); prices cannot be changed from the browser
+- Manager workflow: accept/reject requests, Confirmed → Preparation → In Progress → Completed
+- **Pay After Service**: Stripe payment unlocks only for Completed bookings, is verified on the server, and duplicate payments are blocked
+- MongoDB **aggregation pipelines** for dashboard analytics (monthly revenue, status distribution, bookings per manager, popular packages, awaiting payments)
+- **CaterPro Assistant**: Gemini-powered chatbot that recommends packages using real database data
+- Admin tools: managers, customers, packages, categories, bookings (flag/cancel), transactions
+- Responsive design, loading skeletons, empty states, toasts and confirmation dialogs
+
+## Tech stack
+
+Next.js (App Router), Tailwind CSS, daisyUI, Framer Motion, BetterAuth, Express.js, MongoDB, Stripe, Gemini API
+
+## npm packages (client)
+
+next, react, react-dom, better-auth, mongodb, tailwindcss, daisyui, framer-motion, react-hot-toast, lucide-react, react-icons, recharts
+
+## npm packages (server)
+
+express, cors, dotenv, mongodb, jose, stripe
+
+## Environment variables (client)
+
+```
+MONGODB_URI=
+DB_NAME=
+BETTER_AUTH_SECRET=
+BETTER_AUTH_URL=
+NEXT_PUBLIC_API_URL=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+NEXT_PUBLIC_IMGBB_KEY=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Reviews shown on the home page are sample data until customers submit their own.
