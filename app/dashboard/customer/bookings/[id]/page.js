@@ -11,6 +11,7 @@ import ConfirmDialog from "@/components/ConfirmDialog";
 import { StatusBadge, PaymentBadge, STATUS_LABEL } from "@/components/StatusBadge";
 import { apiFetch } from "@/lib/api";
 import { formatBDT, formatDate, formatDateTime } from "@/lib/format";
+import PayButton from "@/components/PayButton";
 
 const STEPS = ["pending", "confirmed", "preparation", "in_progress", "completed"];
 
@@ -231,7 +232,7 @@ function Details() {
                 Payment opens after the caterer marks your event as Completed.
               </p>
             )}
-            {/* The Pay Now button is added here in the payment step */}
+            {b.status === "completed" && b.paymentStatus !== "paid" && <PayButton bookingId={b._id} />}
           </div>
 
           {/* History */}
